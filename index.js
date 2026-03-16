@@ -1,9 +1,7 @@
 #!/usr/bin/env node
 
 const {
-  ClientOptions,
   Client,
-  GraphRequest,
   GraphError,
 } = require('@microsoft/microsoft-graph-client');
 const { TokenCredentialAuthenticationProvider } = require('@microsoft/microsoft-graph-client/authProviders/azureTokenCredentials');
@@ -16,7 +14,6 @@ const { namedArguments, positionalArguments } = parseArguments(process.argv.slic
 
 const stderr = process.stderr;
 const stdout = process.stdout;
-
 
 const methods = ['get', 'post', 'put', 'patch', 'delete'];
 
