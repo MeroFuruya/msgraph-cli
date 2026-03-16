@@ -8,6 +8,9 @@ const {
 } = require('@microsoft/microsoft-graph-client');
 const { TokenCredentialAuthenticationProvider } = require('@microsoft/microsoft-graph-client/authProviders/azureTokenCredentials');
 const { EnvironmentCredential } = require('@azure/identity');
+const { colorize } = require('json-colorizer')
+const { createColors } = require('colorette')
+
 const { parseArguments, getNamedArgumentValue } = require('./arg');
 const { namedArguments, positionalArguments } = parseArguments(process.argv.slice(2));
 
@@ -88,13 +91,13 @@ async function main() {
 
   try {
     const response = await client.api(endpoint)[method]();
-    stdout.write(JSON.stringify(response, null, 2) + '\n');
+    stdout.write(colorize(JSON.stringify(response, null, 2), { colors: createColors() }) + '\n');
   } catch (error) {
     if (error instanceof GraphError) {
       stderr.write(`Graph Error: ${error.message}\n`);
       if (error.code) stderr.write(`Code: ${error.code}\n`);
       if (error.statusCode) stderr.write(`Status Code: ${error.statusCode}\n`);
-      if (error.responseBody) stderr.write(`Response Body: ${JSON.stringify(error.responseBody)}\n`);
+      if (error.responseBody) stderr.write(`Response Body: ${colorize(JSON.stringify(error.responseBody, null, 2), { colors: createColors() })}\n`);
     } else {
       stderr.write(`Error: ${error}\n`);
     }
