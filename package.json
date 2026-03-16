@@ -1,5 +1,5 @@
 {
-  "name": "graph-cli",
+  "name": "msgraph-cli",
   "version": "1.0.0",
   "main": "index.js",
   "private": true,
@@ -7,9 +7,12 @@
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
-  "author": "",
-  "license": "ISC",
-  "description": "",
+  "author": {
+    "name": "MeroFuruya",
+    "url": "https://github.com/MeroFuruya"
+  },
+  "license": "GPL-3.0-only",
+  "description": "Simple Microsoft Graph CLI",
   "dependencies": {
     "@azure/identity": "^4.13.0",
     "@microsoft/microsoft-graph-client": "^3.0.7",
