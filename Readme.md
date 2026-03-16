@@ -1,4 +1,4 @@
-#  Simple Microsoft Graph CLI
+# Simple Microsoft Graph CLI
 
 Call the graph-API via the Terminal.
 
