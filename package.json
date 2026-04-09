@@ -14,7 +14,7 @@
   "license": "GPL-3.0-only",
   "description": "Simple Microsoft Graph CLI",
   "dependencies": {
-    "@azure/identity": "^4.13.0",
+    "@azure/identity": "^4.13.1",
     "@microsoft/microsoft-graph-client": "^3.0.7",
     "colorette": "^2.0.20",
     "json-colorizer": "^3.0.1"
